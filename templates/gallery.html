@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Gallery — TEXORA Factory & Textile Archive{% endblock %}
+{% block content %}
+{% include 'partials/page_intro.html' with label='Gallery' eyebrow='TEXORA Visual Archive' heading='Factory & Textile Gallery' description='Explore our knitting floor, fabric swatches, finished wholesale garments, quality inspection benches, and export packaging.' %}
+<section class="section"><div class="wrap">
+  <nav class="filter-tabs" aria-label="Gallery categories"><a href="{% url 'gallery' %}" {% if not selected %}aria-current="true"{% endif %}>All</a>
+  {% for category in categories %}<a href="?category={{ category|urlencode }}" {% if selected == category %}aria-current="true"{% endif %}>{{ category }}</a>{% endfor %}</nav>
+  <div class="category-grid gallery-grid">{% for entry in entries %}
+    <button class="category-card gallery-card" type="button" data-preview="{% static entry.image %}" data-caption="{{ entry.title }}">
+      <img src="{% static entry.image %}" alt="{{ entry.title }}" loading="lazy"><span>{{ entry.title }} <b aria-hidden="true">↗</b></span>
+    </button>
+  {% empty %}<p>No images in this category. <a href="{% url 'gallery' %}">View all</a></p>{% endfor %}</div>
+</div></section>
+{% endblock %}
+{% block dialogs %}
+<dialog class="preview-dialog"><div class="preview-content"><button type="button" class="preview-close" aria-label="Close image preview">Close ×</button><img src="" alt=""><p></p></div></dialog>
+{% endblock %}

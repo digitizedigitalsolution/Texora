@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Bulk Orders — TEXORA Wholesale Enquiry{% endblock %}
+{% block content %}
+{% include 'partials/page_intro.html' with label='Bulk Orders' eyebrow='Wholesale Quote Request' heading='Your Vision. Our Manufacturing Expertise.' description='Private-label apparel manufacturing, custom fabric production, and international wholesale supply tailored to your brand specifications.' %}
+<section class="section"><div class="wrap form-layout">
+  <aside><span class="eyebrow">Wholesale Services</span><h2>Built for Your Brand</h2>
+    <div class="aside-item"><h3>Private-Label Manufacturing</h3><p>Custom woven neck labels, care tags, hang-tags, and branded packaging.</p></div>
+    <div class="aside-item"><h3>Custom Clothing Production</h3><p>Pattern development, custom dyeing, and multi-technique embellishments.</p></div>
+    <div class="aside-item"><h3>Wholesale Bulk Supply</h3><p>Blank apparel and knitted fabric rolls for international buyers.</p></div>
+  </aside>
+  <div class="form-panel"><span class="eyebrow">Wholesale Quote Request</span><h2>Bulk Manufacturing Enquiry Form</h2><p>Complete the specifications below. Fields marked * are required.</p>
+    <form method="post">{% csrf_token %}
+      {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+      <div class="form-grid">{% for field in form %}
+        <div class="field {% if field.field.widget.input_type == 'textarea' or field.name == 'fabric_requirements' or field.name == 'customisation' or field.name == 'message' %}full{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{{ field.errors }}
+        </div>
+      {% endfor %}</div>
+      <button class="button" type="submit">Submit Enquiry ↗</button>
+    </form>
+  </div>
+</div></section>
+<section class="section tinted"><div class="wrap"><span class="eyebrow">Wholesale Order Process</span><h2>From Enquiry to Dispatch</h2>
+<div class="value-grid"><article><span class="number">01</span><h3>Submit Enquiry</h3><p>Share category, GSM, quantity, and customisation brief.</p></article>
+<article><span class="number">02</span><h3>Quotation & Sampling</h3><p>Review pricing and approve a pre-production sample.</p></article>
+<article><span class="number">03</span><h3>Production & QC</h3><p>Knitting, cutting, stitching, and quality inspection.</p></article>
+<article><span class="number">04</span><h3>Global Dispatch</h3><p>Export carton packing and shipment documentation.</p></article></div></div></section>
+{% endblock %}

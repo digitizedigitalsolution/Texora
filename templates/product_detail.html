@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{{ product.name }} — TEXORA{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap">
+  <div class="breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'products' %}">Products</a><span>/</span>{{ product.name }}</div>
+  <div class="split detail-split">
+    {% if product.display_image_url %}<div class="photo-frame"><img src="{{ product.display_image_url }}" alt="{{ product.name }}"></div>{% endif %}
+    <div><span class="eyebrow">Illustrative Demo Specification · {{ product.category.name }}</span><h1>{{ product.name }}</h1><p>{{ product.description }}</p>
+      <dl class="specs"><div><dt>Fabric composition</dt><dd>{{ product.fabric }}</dd></div><div><dt>GSM specification</dt><dd>{{ product.gsm }} GSM</dd></div>
+      <div><dt>Available sizes / format</dt><dd>{{ product.sizes|default:'By enquiry' }}</dd></div><div><dt>Minimum order quantity</dt><dd>{{ product.moq }} {{ product.moq_unit }} (Demo)</dd></div></dl>
+      <div class="actions"><a class="button" href="{% url 'bulk_orders' %}?product={{ product.slug }}">Request Bulk Quote ↗</a><a class="text-link" href="{% url 'products' %}">Back to Catalogue</a></div>
+    </div>
+  </div>
+  <div class="value-grid detail-options"><article><h3>Customisation Options</h3><p>Private-label woven neck tags, custom dyeing, and custom size grading.</p></article><article><h3>Printing & Embroidery</h3><p>Water-based screen printing, puff print, DTF, and satin embroidery.</p></article><article><h3>Packaging</h3><p>Individual wraps, barcode stickers, and export master cartons.</p></article></div>
+</div></section>
+<section class="section tinted"><div class="wrap"><span class="eyebrow">Catalogue</span><h2>Related Wholesale Programs</h2><div class="product-grid">{% for product in related %}{% include 'partials/product_card.html' %}{% endfor %}</div></div></section>
+{% endblock %}

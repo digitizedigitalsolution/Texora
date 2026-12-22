@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Products — TEXORA Wholesale Catalogue{% endblock %}
+{% block content %}
+{% include 'partials/page_intro.html' with label='Products' eyebrow='Wholesale Catalogue' heading='Wholesale Product Catalogue' description='Enquiry-based B2B garments and mill-finished fabrics. Specifications shown are illustrative demo data.' %}
+<section class="section"><div class="wrap">
+  <div class="notice">Wholesale quote only · No retail checkout</div>
+  <form method="get" class="filters">
+    <label>Search products<input name="q" value="{{ request.GET.q }}" placeholder="Search garments or fabric"></label>
+    <label>Category<select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></label>
+    <label>Fabric type<select name="fabric"><option value="">All fabrics</option>{% for fabric in fabrics %}<option {% if request.GET.fabric == fabric %}selected{% endif %}>{{ fabric }}</option>{% endfor %}</select></label>
+    <label>Available size<select name="size"><option value="">All sizes</option>{% for size in sizes %}<option {% if request.GET.size == size %}selected{% endif %}>{{ size }}</option>{% endfor %}</select></label>
+    <label>Sort by<select name="sort"><option value="">Featured programs</option><option value="moq" {% if request.GET.sort == 'moq' %}selected{% endif %}>MOQ low to high</option><option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>Name A to Z</option></select></label>
+    <button class="button" type="submit">Apply Filters</button><a class="text-link" href="{% url 'products' %}">Reset</a>
+  </form>
+  <p class="results">Showing {{ products|length }} illustrative wholesale product{{ products|length|pluralize }}</p>
+  <div class="product-grid">{% for product in products %}{% include 'partials/product_card.html' %}{% empty %}<div class="empty"><h2>No matching products</h2><p>Try clearing your search or selecting another filter.</p><a class="text-link" href="{% url 'products' %}">Reset Filters →</a></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

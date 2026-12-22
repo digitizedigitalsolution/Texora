@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section"><div class="wrap"><div class="form-panel success-panel">
+  <span class="eyebrow">Enquiry received</span>
+  {% if kind == 'bulk' %}<h1>Bulk Enquiry Received</h1><p>Your specification brief has been saved for the wholesale desk.</p>
+  {% else %}<h1>Message Received</h1><p>Your message has been saved for the wholesale desk.</p>{% endif %}
+  {% if whatsapp_url %}<p>Send a copy to the wholesale desk on WhatsApp. Review the message and tap Send in WhatsApp.</p>
+  <a class="button" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>{% endif %}
+  {% if kind == 'bulk' %}<a class="text-link" href="{% url 'bulk_orders' %}">Submit Another Enquiry</a>
+  {% else %}<a class="text-link" href="{% url 'contact' %}">Send Another Message</a>{% endif %}
+</div></div></section>
+{% endblock %}

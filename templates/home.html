@@ -1,0 +1,56 @@
+{% extends 'base.html' %}{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow">B2B Textile Manufacturing & Global Wholesale</span>
+    <h1>Crafting Quality.<br>Manufacturing Excellence.</h1>
+    <p>Your trusted partner for premium textile manufacturing, custom apparel and reliable bulk supply.</p>
+    <div class="actions"><a class="button light-button" href="{% url 'products' %}">Explore Products ↗</a><a class="button outline-light" href="{% url 'bulk_orders' %}">Request a Quote</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div class="photo-frame"><img src="{% static 'images/swatches.png' %}" alt="Combed cotton and knitted fabric swatches"></div>
+    <div><span class="eyebrow">About TEXORA</span><h2>Vertical Textile Production Built for Modern Apparel Brands</h2>
+    <p>From yarn selection and circular knitting to private-label garment finishing, TEXORA partners with fashion houses, wholesalers, and international bulk buyers seeking consistent quality at scale.</p>
+    <p>Every production run is backed by transparent GSM verification, colour-fastness testing, and dedicated export logistics.</p>
+    <a class="text-link" href="{% url 'about' %}">Read Our Story →</a></div>
+  </div>
+</section>
+<section class="section tinted">
+  <div class="wrap"><div class="section-heading"><div><span class="eyebrow">Wholesale Divisions</span><h2>Core Product Categories</h2></div><a class="text-link" href="{% url 'products' %}">View Full Catalogue →</a></div>
+    <div class="category-grid">{% for category in categories %}
+      <a class="category-card" href="{% url 'products' %}?category={{ category.slug }}"><img src="{% static category.image %}" alt="" loading="lazy"><span>{{ category.name }} <b aria-hidden="true">↗</b></span></a>
+    {% endfor %}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap"><span class="eyebrow">Wholesale Advantage</span><h2>Why Global Brands Partner With TEXORA</h2>
+    <div class="value-grid">
+      <article><span class="number">01</span><h3>Quality Manufacturing</h3><p>Consistent yarn tension, pre-shrunk finishing, and multi-point garment inspection.</p></article>
+      <article><span class="number">02</span><h3>Bulk Production</h3><p>Flexible minimum order quantities scaling to container-load wholesale runs.</p></article>
+      <article><span class="number">03</span><h3>Customisation</h3><p>Custom dyeing, screen printing, embroidery, and woven neck labels.</p></article>
+      <article><span class="number">04</span><h3>Reliable Delivery</h3><p>Structured production timelines with export-ready packing and documentation.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section tinted">
+  <div class="wrap split"><div><span class="eyebrow">Manufacturing Capabilities</span><h2>Integrated Knitting, Dyeing & Quality Control</h2>
+    <p>Our facility unites precision knitting, pattern cutting, skilled stitching lines, and AQL quality assurance under one roof.</p>
+    <ul class="check-list"><li>In-house GSM & shrinkage laboratory testing</li><li>Private-label packaging & hang-tag finishing</li><li>Dedicated B2B support from sample to dispatch</li></ul>
+    <a class="text-link" href="{% url 'manufacturing' %}">Explore Our Factory →</a></div>
+    <div class="photo-frame"><img src="{% static 'images/production.png' %}" alt="Textile production floor" loading="lazy"></div>
+  </div>
+</section>
+<section class="section"><div class="wrap">
+  <div class="section-heading"><div><span class="eyebrow">Illustrative Wholesale Catalogue</span><h2>Featured Bulk Programs</h2></div><a class="text-link" href="{% url 'products' %}">Browse All Products →</a></div>
+  <div class="product-grid">{% for product in featured %}{% include 'partials/product_card.html' %}{% empty %}<p>Catalogue programs will appear here when added.</p>{% endfor %}</div>
+</div></section>
+{% include 'partials/quote_band.html' %}
+<section class="section"><div class="wrap"><span class="eyebrow">Illustrative Demo Testimonials</span><h2>Trusted by Wholesale Buyers</h2><p>These sample partner quotes are fictional.</p>
+<div class="value-grid testimonials"><article><p>“Consistent 180 GSM hand-feel across every seasonal restock.”</p><h3>Henrik Lindholm</h3><small>Nordik Basics · Demo Brand</small></article>
+<article><p>“Our custom dye lots and woven labels were consistent across repeat runs.”</p><h3>Claire Moreau</h3><small>Atelier Vale · Demo Brand</small></article>
+<article><p>“Clear lead times and export packaging streamlined our wholesale launch.”</p><h3>David Alverez</h3><small>Meridian Apparel Group · Demo Brand</small></article></div>
+</div></section>
+{% endblock %}

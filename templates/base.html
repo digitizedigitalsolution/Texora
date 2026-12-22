@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TEXORA — Textile Manufacturing & Wholesale{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span><span>TEXORA</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About Us</a>
+        <a href="{% url 'products' %}" {% if request.resolver_match.url_name == 'products' or request.resolver_match.url_name == 'product_detail' %}aria-current="page"{% endif %}>Products</a>
+        <a href="{% url 'manufacturing' %}" {% if request.resolver_match.url_name == 'manufacturing' %}aria-current="page"{% endif %}>Manufacturing</a>
+        <a href="{% url 'bulk_orders' %}" {% if request.resolver_match.url_name == 'bulk_orders' %}aria-current="page"{% endif %}>Bulk Orders</a>
+        <a href="{% url 'gallery' %}" {% if request.resolver_match.url_name == 'gallery' %}aria-current="page"{% endif %}>Gallery</a>
+        <a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+      </nav>
+      <a class="button header-quote" href="{% url 'bulk_orders' %}">Get a Quote <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="{% url 'home' %}"><span class="brand-mark">T</span><span>TEXORA</span></a>
+        <p>B2B textile manufacturing, custom apparel production, and global wholesale supply.</p></div>
+      <div><h3>Navigation</h3><a href="{% url 'about' %}">About Us</a><a href="{% url 'products' %}">Products</a><a href="{% url 'manufacturing' %}">Manufacturing</a></div>
+      <div><h3>Wholesale</h3><a href="{% url 'bulk_orders' %}">Bulk Orders</a><a href="{% url 'gallery' %}">Factory Gallery</a><a href="{% url 'contact' %}">Contact Us</a></div>
+      <div><h3>Contact</h3><p>Wholesale desk</p><a href="tel:{{ contact_phone }}">{{ contact_phone }}</a><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></div>
+    </div>
+    <div class="wrap footer-bottom">© {% now "Y" %} TEXORA Textile Manufacturing · Fictional demo concept</div>
+  </footer>
+  {% block dialogs %}{% endblock %}
+</body>
+</html>

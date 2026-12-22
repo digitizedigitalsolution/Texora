@@ -1,0 +1,6 @@
+.dashboard-summary { margin-bottom: 28px; }
+.dashboard-summary h2 { font-size: 20px; margin: 0 0 14px; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.dashboard-card { background: var(--body-bg); border: 1px solid var(--hairline-color); border-top: 3px solid #9c83b8; padding: 16px; }
+.dashboard-card h3 { color: var(--body-quiet-color); font-size: 14px; margin: 0; }
+.dashboard-card strong { display: block; font-size: 30px; color: var(--body-fg); margin: 8px 0; }

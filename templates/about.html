@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}About Us — TEXORA{% endblock %}
+{% block content %}
+{% include 'partials/page_intro.html' with label='About Us' eyebrow='About TEXORA' heading='Precision Textile Engineering for Global Apparel Brands' description='A B2B textile manufacturer and wholesale supplier dedicated to dependable fabric quality, transparent production timelines, and long-term partnerships.' %}
+<section class="section"><div class="wrap split"><div><span class="eyebrow">Our Story & Vision</span><h2>Built to Bridge Boutique Craft and Industrial Scale</h2><p>Independent fashion labels and international wholesalers need repeatable quality and accessible order quantities. TEXORA brings together laboratory-tested cotton knits, clean stitching lines, and export-grade finishing.</p></div>
+<div class="photo-frame"><img src="{% static 'images/specialist.png' %}" alt="Textile specialist inspecting fabric"></div></div></section>
+<section class="section tinted"><div class="wrap"><span class="eyebrow">Mission & Values</span><h2>Principles That Govern Every Production Run</h2>
+<div class="value-grid"><article><span class="number">01</span><h3>Material Integrity</h3><p>Combed cotton yarns and verified GSM tolerances support consistent drape and wash performance.</p></article>
+<article><span class="number">02</span><h3>Transparent Partnership</h3><p>Clear sampling approvals, realistic lead times, and direct updates from yarn to carton.</p></article>
+<article><span class="number">03</span><h3>Responsible Dyeing</h3><p>Water filtration and AZO-free reactive dyes support modern textile production.</p></article></div></div></section>
+<section class="section"><div class="wrap"><span class="eyebrow">Quality Commitment</span><h2>Why Businesses Trust TEXORA</h2><p>Four-point fabric inspection, wash-shrinkage verification, and final AQL 2.5 garment auditing are part of our illustrative production process.</p>
+<div class="value-grid"><article><span class="number">150,000+</span><h3>Monthly garment capacity</h3></article><article><span class="number">24+</span><h3>Export markets served</h3></article><article><span class="number">100 pcs</span><h3>Accessible apparel MOQ</h3></article><article><span class="number">99.2%</span><h3>AQL pass rate</h3></article></div><small>Illustrative demo figures.</small></div></section>
+{% include 'partials/quote_band.html' %}
+{% endblock %}

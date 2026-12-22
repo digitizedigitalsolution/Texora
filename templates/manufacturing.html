@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Manufacturing — TEXORA{% endblock %}
+{% block content %}
+{% include 'partials/page_intro.html' with label='Manufacturing' eyebrow='Production Capabilities' heading='Vertically Integrated Textile & Apparel Manufacturing' description='From raw yarn knitting to inspected export cartons, every stage of production is engineered for repeatability.' %}
+<section class="section"><div class="wrap split"><div class="photo-frame"><img src="{% static 'images/production.png' %}" alt="Textile production facility"></div>
+<div><span class="eyebrow">Production Facilities</span><h2>Structured Floors for Knitwear & Cut-and-Sew</h2><p>Our facility separates knitting, wet processing, pattern cutting, stitching, embellishment, and final packing into dedicated zones.</p><div class="spec-line">150k+ pcs monthly apparel output · 45 tons monthly knit fabric</div><small>Illustrative demo figures.</small></div></div></section>
+<section class="section tinted"><div class="wrap"><span class="eyebrow">End-to-End Process</span><h2>Six Stages of TEXORA Production</h2>
+<div class="value-grid process-grid">
+<article><span class="number">01</span><h3>Fabric Sourcing & Knitting</h3><p>Combed cotton and poly-cotton yarns knitted on fine-gauge circular machines.</p></article>
+<article><span class="number">02</span><h3>CAD Pattern & Cutting</h3><p>Fabric resting, precision marker grading, and layer cutting.</p></article>
+<article><span class="number">03</span><h3>Stitching & Assembly</h3><p>Overlock, flatlock, and coverstitch lines calibrated to each garment.</p></article>
+<article><span class="number">04</span><h3>Printing & Embroidery</h3><p>Screen printing, DTF transfers, and multi-head embroidery.</p></article>
+<article><span class="number">05</span><h3>Quality Inspection</h3><p>Measurement checks, seam strength testing, and final AQL 2.5 audit.</p></article>
+<article><span class="number">06</span><h3>Finishing & Packaging</h3><p>Steam pressing, labels, individual wraps, and export carton sealing.</p></article>
+</div></div></section>
+<section class="section"><div class="wrap split"><div><span class="eyebrow">Quality Assurance</span><h2>Lab-Verified Before Dispatch</h2><p>Dimensional tolerance logs, wash-fastness checks, and pre-shipment photo verification support each wholesale program.</p><a class="text-link" href="{% url 'contact' %}">Discuss Your Production Requirements →</a></div>
+<div class="photo-frame"><img src="{% static 'images/specialist.png' %}" alt="Fabric quality inspection"></div></div></section>
+{% include 'partials/quote_band.html' %}
+{% endblock %}

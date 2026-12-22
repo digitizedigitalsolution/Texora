@@ -1,0 +1,18 @@
+{% extends "admin/index.html" %}
+{% load dashboard static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}">{% endblock %}
+{% block content %}
+  {% dashboard_cards request.user as cards %}
+  <section class="dashboard-summary">
+    <h2>Wholesale overview</h2>
+    <div class="dashboard-cards">
+      {% for card in cards %}
+        <article class="dashboard-card">
+          <h3>{{ card.label }}</h3><strong>{{ card.count }}</strong>
+          <div><a href="{{ card.url }}">Manage</a>{% if card.add_url %} · <a href="{{ card.add_url }}">Add</a>{% endif %}</div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {{ block.super }}
+{% endblock %}
